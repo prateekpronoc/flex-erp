@@ -1,0 +1,74 @@
+<div class="p-6 bg-slate-50 min-h-screen space-y-6">
+  <div>
+    <h1 class="text-2xl font-black text-slate-800 tracking-tight">Media Pricing & Rate Master Card</h1>
+    <p class="text-sm text-slate-500">Configure client rates and agent wholesale commission benchmarks</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+      <h3 class="text-base font-bold text-slate-800">Add New Product Definition</h3>
+      
+      <div class="space-y-3">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Product Classification Name</mat-label>
+          <input matInput [(ngModel)]="newProduct.name" placeholder="e.g., BLACK BACK">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Particular Specifications</mat-label>
+          <input matInput [(ngModel)]="newProduct.particular" placeholder="e.g., with pesting / 5mm">
+        </mat-form-field>
+
+        <div class="py-2">
+          <label class="text-xs font-semibold text-slate-400 block mb-2">PRICING LOGIC MATRIX</label>
+          <mat-radio-group [(ngModel)]="newProduct.isDimensionBased" class="flex gap-4 text-sm font-medium text-slate-600">
+            <mat-radio-button [value]="true">Dimension Based (Height × Width)</mat-radio-button>
+            <mat-radio-button [value]="false">Flat Unit Count</mat-radio-button>
+          </mat-radio-group>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Customer Rate</mat-label>
+            <input matInput type="number" [(ngModel)]="newProduct.customerRate">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Agent Cost Rate</mat-label>
+            <input matInput type="number" [(ngModel)]="newProduct.agentRate">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <button mat-flat-button color="primary" class="w-full py-5 !bg-indigo-600 font-semibold" (click)="onAddProduct()">
+        Save to System Rate-Card
+      </button>
+    </div>
+
+    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-400 tracking-wider">
+            <th class="p-4">Media Description</th>
+            <th class="p-4">Particulars</th>
+            <th class="p-4">Calculation Formula</th>
+            <th class="p-4 text-right">Customer Rate</th>
+            <th class="p-4 text-right">Agent Target Rate</th>
+          </tr>
+        </thead>
+        <tbody class="text-sm text-slate-600 divide-y divide-slate-100">
+          <tr *ngFor="let p of products" class="hover:bg-slate-50/50">
+            <td class="p-4 font-bold text-slate-900">{{p.name}}</td>
+            <td class="p-4 text-slate-500">{{p.particular || 'N/A'}}</td>
+            <td class="p-4">
+              <span [class]="p.isDimensionBased ? 'bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md text-xs font-medium' : 'bg-amber-50 text-amber-700 px-2.5 py-1 rounded-md text-xs font-medium'">
+                {{p.isDimensionBased ? 'Sq. Ft. Dynamic Area' : 'Fixed Per Unit Count'}}
+              </span>
+            </td>
+            <td class="p-4 text-right font-semibold text-slate-900">₹{{p.customerRate}}</td>
+            <td class="p-4 text-right text-indigo-600 font-semibold">₹{{p.agentRate}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

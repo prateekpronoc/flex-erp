@@ -1,0 +1,29 @@
+// Standard Media Printing Compilation Layout Layer Injection
+@media print {
+  // Completely strip out background dashboard modules, header frames, and operation buttons
+  .non-printable,
+  aside,
+  header,
+  button,
+  .mat-button {
+    display: none !important;
+  }
+
+  // Flatten the layout wrap to maximize visual page dimensions
+  .printable-modal-wrapper {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  body, 
+  .p-6 {
+    background-color: #ffffff !important;
+    padding: 0 !important;
+  }
+}
